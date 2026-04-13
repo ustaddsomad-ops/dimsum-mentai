@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dimsum Mentai Micha & Jek</title>
+  <style>
+    body {
+      margin:0;
+      font-family: 'Segoe UI', sans-serif;
+      background:#f4f4f4;
+    }
+
+    header {
+      background:#00aa13;
+      color:white;
+      padding:15px;
+      text-align:center;
+      font-size:20px;
+      font-weight:bold;
+    }
+
+    .tagline {
+      text-align:center;
+      font-size:14px;
+      color:#555;
+      margin-top:5px;
+    }
+
+    .container {
+      padding:15px;
+    }
+
+    .card {
+      display:flex;
+      background:white;
+      border-radius:15px;
+      margin-bottom:15px;
+      box-shadow:0 4px 12px rgba(0,0,0,0.1);
+      overflow:hidden;
+      transition:0.3s;
+    }
+
+    .card:hover {
+      transform:scale(1.02);
+    }
+
+    .card img {
+      width:120px;
+      height:120px;
+      object-fit:cover;
+      border-right:3px solid #00aa13;
+    }
+
+    .info {
+      padding:12px;
+      flex:1;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+    }
+
+    .info h3 {
+      margin:0;
+      font-size:18px;
+    }
+
+    .desc {
+      font-size:13px;
+      color:#777;
+    }
+
+    .price {
+      color:#00aa13;
+      font-weight:bold;
+      margin:5px 0;
+    }
+
+    .btn {
+      background:#00aa13;
+      color:white;
+      border:none;
+      padding:7px;
+      border-radius:8px;
+      cursor:pointer;
+      font-size:13px;
+    }
+
+    .btn:hover {
+      background:#008c10;
+    }
+
+    .cart {
+      position:fixed;
+      bottom:0;
+      left:0;
+      right:0;
+      background:white;
+      padding:15px;
+      box-shadow:0 -4px 12px rgba(0,0,0,0.2);
+      border-top-left-radius:15px;
+      border-top-right-radius:15px;
+    }
+
+    .cart ul {
+      max-height:100px;
+      overflow:auto;
+      font-size:14px;
+    }
+
+    .checkout {
+      width:100%;
+      padding:12px;
+      background:#00aa13;
+      color:white;
+      border:none;
+      border-radius:10px;
+      font-size:16px;
+      cursor:pointer;
+      margin-top:10px;
+    }
+
+  </style>
+</head>
+<body>
+
+<header>🍜 Dimsum Mentai Micha & Jek</header>
+<div class="tagline">"Lumer di Mulut, Nagih di Hati!" 🔥</div>
+
+<div class="container">
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=400&q=80" alt="Dimsum Original" onerror="this.src='https://via.placeholder.com/120?text=Dimsum'">
+    <div class="info">
+      <h3>Dimsum Original</h3>
+      <div class="desc">Hangat, lembut, dan juicy di setiap gigitan. Resep rumahan dengan daging pilihan—sekali coba langsung repeat order! 🤤🔥</div>
+      <div class="price">Rp 10.000</div>
+      <button class="btn" onclick="tambah('Dimsum Original',10000)">+ Tambah</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1553621042-f6e147245754" onerror="this.src='https://via.placeholder.com/120'">
+    <div class="info">
+      <h3>Dimsum Mentai</h3>
+      <div class="desc">Lumer dengan saus mentai creamy premium 🔥</div>
+      <div class="price">Rp 12.000</div>
+      <button class="btn" onclick="tambah('Dimsum Mentai',12000)">+ Tambah</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c" onerror="this.src='https://via.placeholder.com/120'">
+    <div class="info">
+      <h3>Dimsum Mozzarella</h3>
+      <div class="desc">Keju meleleh yang bikin kamu gak berhenti makan 🧀</div>
+      <div class="price">Rp 15.000</div>
+      <button class="btn" onclick="tambah('Dimsum Mozzarella',15000)">+ Tambah</button>
+    </div>
+  </div>
+
+</div>
+
+<div class="cart">
+  <strong>Total: Rp <span id="total">0</span></strong>
+  <ul id="list"></ul>
+  <button class="checkout" onclick="checkout()">Pesan via WhatsApp</button>
+</div>
+
+<script>
+let total = 0;
+let pesanan = [];
+
+function tambah(nama, harga) {
+  total += harga;
+  pesanan.push(nama);
+
+  document.getElementById('total').innerText = total.toLocaleString('id-ID');
+
+  let list = document.getElementById('list');
+  let item = document.createElement('li');
+  item.innerText = nama;
+  list.appendChild(item);
+}
+
+function checkout() {
+  if (pesanan.length === 0) {
+    alert('Pilih menu dulu!');
+    return;
+  }
+
+  let teks = 'Halo, saya ingin pesan:%0A';
+  pesanan.forEach((item,i)=>{
+    teks += (i+1)+'. '+item+'%0A';
+  });
+  teks += 'Total: Rp '+ total.toLocaleString('id-ID');
+
+  window.open('https://wa.me/628984450657?text='+teks);
+}
+</script>
+
+</body>
+</html>
